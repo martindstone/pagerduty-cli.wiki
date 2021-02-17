@@ -1,4 +1,11 @@
-# pagerduty-cli
+- [What even is this?](#what-even-is-this)
+- [Aren’t there already???](#arent-there-already)
+- [Well, what can you do with it?](#well-what-can-you-do-with-it)
+- [Installation and getting started](#installation-and-getting-started)
+- [Authenticating with PagerDuty](#authenticating-with-pagerduty)
+- [Available commands](#available-commands)
+- [Common command flags](#common-command-flags)
+- [Command examples](#command-examples)
 
 ## What even is this?
 
@@ -160,37 +167,37 @@ There are some flags that you’ll see used across many different commands in th
 </tbody>
 </table>
 
-## Example commands
+## Command examples
 
-### Find all users whose role is ‘admin’
+**Find all users whose role is ‘admin’**
 
 `pd user:list -k role --filter role='^admin$'`
 
-### List all services whose names begin with ‘dev’
+**List all services whose names begin with ‘dev’**
 
 `pd service:list -n dev`
 
-### Disable (put in maintenance mode) all services whose names begin with ‘dev’
+**Disable (put in maintenance mode) all services whose names begin with ‘dev’**
 
 `pd service:list -n dev -p | pd service:disable -p`
 
-### Resolve all incidents that are open in the ‘Appliances’ service:
+**Resolve all incidents that are open in the ‘Appliances’ service:**
 
 `pd incident:list -S 'Facilities Management' -p | pd incident:resolve -p`
 
-### Resolve all incidents that were opened between Christmas and New Year’s
+**Resolve all incidents that were opened between Christmas and New Year’s**
 
 `pd incident:list --since '12/25/2020' --until '1/1/2021' -p | pd incident:resolve -p`
 
-### List all escalation policies whose names contain ‘Dev’ and include the names and ID’s of the services that use them
+**List all escalation policies whose names contain ‘Dev’ and include the names and ID’s of the services that use them**
 
 `pd ep:list --filter name=Dev -k 'services[*].summary' -k 'services[*].id'`
 
-### List all escalation policies whose names contain ‘Dev’ and include the names and ID’s of the services that use them, and export that list to a CSV file
+**List all escalation policies whose names contain ‘Dev’ and include the names and ID’s of the services that use them, and export that list to a CSV file**
 
 `pd ep:list --filter name=Dev -k 'services[*].summary' -k 'services[*].id' --csv > my_eps.csv`
 
-### Get a CSV file of all the PagerDuty services that have ServiceNow webhook extensions
+**Get a CSV file of all the PagerDuty services that have ServiceNow webhook extensions**
 
 ```
 pd rest:fetch -e webhooks \
@@ -206,7 +213,7 @@ pd rest:fetch -e webhooks \
   > ~/my_servicenow_services.csv
 ```
 
-### Get a list of all ServiceNow webhooks with the Service they are on
+**Get a list of all ServiceNow webhooks with the Service they are on**
 
 ```
 pd rest:fetch \
@@ -218,17 +225,17 @@ pd rest:fetch \
     --filter outbound_integration.summary=ServiceNow
 ```
 
-### Use bash scripting to loop over a set of responses
+**Use bash scripting to loop over a set of responses**
 
-#### Get alert details for all open incidents
+Get alert details for all open incidents:
 
 ```
 for i in `pd incident:list -p`; do pd rest:fetch -e incidents/${i}/alerts -t -k id -k summary -k html_url -k incident.html_url; done
 ```
 
-#### Get the Percent Reduction of Alerts to Incidents
+Get the Percent Reduction of Alerts to Incidents:
 
-To skip some services, add the Service name to the exempt_services array.
+*To skip some services, add the Service name to the exempt_services array.*
 
 ```
 alert_total=0
