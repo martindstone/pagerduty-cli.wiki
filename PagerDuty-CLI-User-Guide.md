@@ -45,6 +45,10 @@ Because it’s implemented in Node.js and published to [npm](https://www.npmjs.c
 
 If you install via npm, dependencies will be installed to their usual locations by npm, and you’re responsible for having an appropriate version of Node.js available on your system (14+ as of this writing.)
 
+### Windows installation
+
+You can download prepackaged installers for **[x86](https://ms-pagerduty-cli.s3-us-west-2.amazonaws.com/pd-x86.exe)** and **[x64](https://ms-pagerduty-cli.s3-us-west-2.amazonaws.com/pd-x64.exe)**. These can also self-update using the `pd update` command.
+
 ## Authenticating with PagerDuty
 
 Once the PagerDuty CLI is installed, the next thing you’ll probably want to do is start using it. This means you’ll need to log in to PagerDuty. The easiest way to do this on most systems is by typing the following command:
