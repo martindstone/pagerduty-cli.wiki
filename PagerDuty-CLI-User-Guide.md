@@ -35,7 +35,7 @@ Lots of stuff! Here are some of the things I use it for:
 
 The easiest and best way to install PagerDuty CLI is by pasting the following command in Terminal:
 
-`sh -c "$(curl -sL http://www.pdtl.ink/pdcli)"`
+`sh -c "$(curl -sL https://raw.githubusercontent.com/martindstone/pagerduty-cli/master/install.sh)"`
 
 This will install PagerDuty CLI and all its dependencies to `/usr/local/lib/pd` and create a symlink at `/usr/local/bin/pd`. This is a nice way to install, because it makes the CLI self-contained and independent of any other libraries or Node.js versions on your system. Installing this way also allows the CLI to self-update when new versions are released, by typing `pd update`.
 
