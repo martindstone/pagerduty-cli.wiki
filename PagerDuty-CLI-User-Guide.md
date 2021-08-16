@@ -1,5 +1,6 @@
 - [What even is this?](#what-even-is-this)
 - [Aren’t there already???](#arent-there-already)
+- [Is this tool supported by PagerDuty?](#is-this-tool-supported-by-pagerduty)
 - [Well, what can you do with it?](#well-what-can-you-do-with-it)
 - [Installation and getting started](#installation-and-getting-started)
 - [Authenticating with PagerDuty](#authenticating-with-pagerduty)
@@ -20,6 +21,10 @@ Yes, there are many other great ways to use PagerDuty from the command line! Thi
 * Be good at common PagerDuty end-user tasks.
 
 If that’s what you’re into, welcome! If not, no hard feelings! You might want to take a look at some of the other popular [PagerDuty client libraries](https://developer.pagerduty.com/docs/tools-libraries/client-libraries/). The [go-pagerduty](https://github.com/PagerDuty/go-pagerduty) project also includes a CLI!
+
+## Is this tool supported by PagerDuty?
+
+Ohhhh no no no no no no no. No. I am making PagerDuty CLI as a labor of love. PagerDuty doesn't support it at all. Really important - I am trying to make it safe, but if you do something bad with it, or if it does something bad on its own, PagerDuty won't help you. The best thing you can do is understand how it works (the code isn't that complicated) so that you can predict what it will do, and test risky stuff on a trial account before you do it for real.
 
 ## Well, what can you do with it?
 
