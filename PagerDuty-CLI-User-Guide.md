@@ -7,6 +7,7 @@
 - [Available commands](#available-commands)
 - [Common command flags](#common-command-flags)
 - [Command examples](#command-examples)
+- [Companion tools](#companion-tools)
 
 ## What even is this?
 
@@ -268,3 +269,14 @@ if [[ $alert_total > 0 ]]
 	then echo $((100*(alert_total-incident_total)/alert_total)) "% reduction"
 fi
 ```
+
+## Companion tools
+
+These tools are great for expanding what you can do with PagerDuty CLI:
+
+* [FX](https://github.com/antonmedv/fx) is a command-line JSON processing tool with powerful filtering and output options
+* [Dasel](https://github.com/TomWright/dasel) allows you to query and modify data structures using selector strings, and can understand JSON, YAML, TOML, XML and CSV.
+
+Here's an example of using PagerDuty CLI with FX and Dasel to get a CSV of incidents with separate created at date and time columns:
+
+`pd incident:list -k created_at --output json | fx ".map((x) => { return {...x, created_at_date: (new Date()).toLocaleDateString(), created_at_time: (new Date()).toLocaleTimeString()}})" | dasel -r json -w csv`
