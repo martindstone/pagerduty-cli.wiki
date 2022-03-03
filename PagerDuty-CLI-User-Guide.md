@@ -3,6 +3,7 @@
 - [Is this tool supported by PagerDuty?](#is-this-tool-supported-by-pagerduty)
 - [Well, what can you do with it?](#well-what-can-you-do-with-it)
 - [Installation and getting started](#installation-and-getting-started)
+  - [Windows installation](#windows-installation)
 - [Authenticating with PagerDuty](#authenticating-with-pagerduty)
 - [Available commands](#available-commands)
 - [Common command flags](#common-command-flags)
@@ -36,6 +37,7 @@ Lots of stuff! Here are some of the things I use it for:
 * Produce CSV files of users, services, incidents, etc. that meet criteria I am interested in
 * Bulk disable and enable services (maintenance mode)
 * See who's oncall for an escalation policy or schedule
+* Use it in Python scripts instead of calling PD REST API directly
 
 ## Installation and getting started
 
@@ -68,6 +70,12 @@ Some environments don’t allow you to open a web browser from your terminal. In
 `pd auth:set`
 
 PagerDuty CLI supports both Legacy API tokens (you get these in the PagerDuty web app under Developer Tools > API Access) and OAuth Bearer tokens. It’s almost always better to use OAuth Bearer tokens. For an easy way to get a PagerDuty OAuth Bearer token, you can use the [PagerDuty OAuth Token Giver-Outer](https://martindstone.github.io/PDOAuth/).
+
+PagerDuty CLI keeps all your authenticated domains in a list. You can see which domain you’re currently using by typing `pd auth:get`. You can see all your authenticated domains by typing `pd auth:list` and switch to a domain in the list by typing `pd auth:use -a <ALIAS>`. To delete a domain from the list, use `pd auth:delete -a <ALIAS>`.
+
+By default, when you log in to a domain using `pd login`, `pd auth:web`, `pd auth:set` or `pd auth:add`, PagerDuty CLI switches your current default domain to the one you just authenticated with. If you just want to authenticate to a new domain, but don't want to switch to it, use the `--no-default` flag.
+
+If you want to run a PagerDuty CLI command against a specific authenticated domain that isn’t your current default, use the `-b <ALIAS>` flag with any of the other CLI commands.
 
 ## Available commands
 
