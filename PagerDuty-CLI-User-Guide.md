@@ -77,6 +77,8 @@ By default, when you log in to a domain using `pd login`, `pd auth:web`, `pd aut
 
 If you want to run a PagerDuty CLI command against a specific authenticated domain that isn’t your current default, use the `-b <ALIAS>` flag with any of the other CLI commands.
 
+If you don't want to use any saved tokens, and just pass a token on the command line, you can use `--token <YOUR_PD_REST_API_TOKEN>` - this works with both legacy API tokens and OAuth tokens.
+
 ## Available commands
 
 The complete list of PagerDuty CLI commands and arguments is available [here](https://github.com/martindstone/pagerduty-cli#commands). But the PagerDuty CLI also has full online help, so you can start exploring commands by typing `pd help`:
