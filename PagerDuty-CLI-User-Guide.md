@@ -55,7 +55,7 @@ Because it’s implemented in Node.js and published to [npm](https://www.npmjs.c
 
 ### Windows installation
 
-You can download prepackaged installers for **[x86](https://ms-pagerduty-cli.s3-us-west-2.amazonaws.com/pd-x86.exe)** and **[x64](https://ms-pagerduty-cli.s3-us-west-2.amazonaws.com/pd-x64.exe)**. These can also self-update using the `pd update` command.
+You can download prepackaged installers for **[x86](https://ms-pagerduty-cli.s3-us-west-2.amazonaws.com/channels/stable/pd-x86.exe)** and **[x64](https://ms-pagerduty-cli.s3.us-west-2.amazonaws.com/channels/stable/pd-x64.exe)**. These can also self-update using the `pd update` command.
 
 ## Authenticating with PagerDuty
 
