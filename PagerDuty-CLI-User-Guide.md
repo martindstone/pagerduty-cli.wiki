@@ -51,7 +51,7 @@ Because it’s implemented in Node.js and published to [npm](https://www.npmjs.c
 
 `npm install -g pagerduty-cli`
 
-If you install via npm, dependencies will be installed to their usual locations by npm, and you’re responsible for having an appropriate version of Node.js available on your system (14+ as of this writing.)
+**If you install via npm, the `pd update` command won't work.** Instead, you should use something like `npm up -g pagerduty-cli`. Or you can install a specific version with `npm i -g pagerduty-cli@x.y.z`. When you install this way, dependencies will be installed to their usual locations by npm, and you’re responsible for having an appropriate version of Node.js available on your system (16+ as of this writing.)
 
 ### Windows installation
 
