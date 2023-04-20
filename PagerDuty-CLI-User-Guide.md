@@ -289,4 +289,12 @@ These tools are great for expanding what you can do with PagerDuty CLI:
 
 Here's an example of using PagerDuty CLI with FX and Dasel to get a CSV of incidents with separate created at date and time columns:
 
-`pd incident:list -k created_at --output json | fx ".map((x) => { return {...x, created_at_date: (new Date()).toLocaleDateString(), created_at_time: (new Date()).toLocaleTimeString()}})" | dasel -r json -w csv`
+```
+pd incident list -k created_at --output json \
+  | fx ".map((x) => { \
+    return { \
+      ...x, \
+      created_at_date: (new Date(x.created_at)).toLocaleDateString(), \
+      created_at_time: (new Date(x.created_at)).toLocaleTimeString()}})" \
+  | dasel -r json -w csv
+```
